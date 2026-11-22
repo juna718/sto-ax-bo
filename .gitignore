@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+runs/
+results*/
+*.lock
+*.pending*
+*.tar.gz
+*.zip
+*.pt2
+*.pt
+*.ckpt
+*.log
+.env

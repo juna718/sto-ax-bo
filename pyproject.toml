@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sto-ax-bo"
+version = "0.1.0"
+description = "Persistent Ax proposals for SrTiO3 RXMD and RHEED Q/PV objectives"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["ax-platform==1.3.1", "filelock>=3,<4"]
+
+[project.scripts]
+sto-ax-bo = "sto_ax_bo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sto_ax_bo = ["default-space.json", "templates/*"]

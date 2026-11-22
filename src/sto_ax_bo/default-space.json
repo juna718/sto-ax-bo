@@ -1,0 +1,9 @@
+{
+  "name": "sto_temperature_energy_q_pv",
+  "temperature_bounds_K": [923.15, 1023.15],
+  "incident_energy_bounds_eV": [1.0, 3.0],
+  "initialization_budget": 5,
+  "random_seed": 20261120,
+  "objectives": ["quality_score", "phase_velocity_score"],
+  "range_basis": "Exploratory local bounds around 973.15 K and 2 eV/atom. Model validity throughout this range remains to be evaluated."
+}
