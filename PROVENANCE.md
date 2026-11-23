@@ -22,3 +22,12 @@ does not copy the notebook score functions or experimental notebook data.
 All committed test evaluations are synthetic and confined to temporary Ax
 experiments. The user's live experiment state and pending proposals are not
 included in this repository.
+
+The 0.2.0 dashboard was ported on 2026-11-23 from the local workflow's
+`ax_dashboard.py`, `ax_dashboard.html`, and `test_ax_dashboard.py`.
+The HTML/CSS/JavaScript is preserved unchanged. Server changes are limited
+to portable workspace defaults, package/CLI entry points, startup error
+handling, and exclusive port binding on Windows. The Windows launcher targets
+this package's local environment.
+No experiment state, trial results, or user-specific runtime paths are
+embedded in the dashboard asset.

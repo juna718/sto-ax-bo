@@ -21,6 +21,9 @@ def main(argv=None):
     p.add_argument("--template", type=Path, help="Optional legacy CARC workflow archive")
     commands.add_parser("next")
     commands.add_parser("status")
+    p = commands.add_parser("dashboard", help="Open the read-only local trial viewer")
+    p.add_argument("--port", type=int, default=8766)
+    p.add_argument("--open", action="store_true", help="Open the dashboard in your browser")
     p = commands.add_parser("complete")
     p.add_argument("--trial", type=int, required=True)
     p.add_argument("--results", type=Path, required=True)
@@ -29,6 +32,10 @@ def main(argv=None):
     p.add_argument("--reason", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "dashboard":
+            from .dashboard import serve
+            serve(args.workspace, args.port, args.open)
+            return 0
         if args.command in ("init", "complete"):
             require_result_files(args.results.resolve())
         workspace = args.workspace.resolve()

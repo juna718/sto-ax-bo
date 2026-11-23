@@ -6,6 +6,9 @@ The optimizer runs on a local CPU. Each evaluation runs separately on CARC:
 A40 MD followed by CPU diffraction/scoring with
 [sto-str-qpv](https://github.com/juna718/sto-str-qpv).
 
+Includes the local **Ax trial dashboard**: a searchable trial table, input and
+objective plots, complete input details, CSV export, and live local refresh.
+
 ```mermaid
 flowchart LR
     B[Completed baseline results] --> A[Ax experiment]
@@ -237,6 +240,60 @@ error (SEM is unknown). A fixed MD seed supports consistent comparisons but
 does not measure stochastic uncertainty. Independent repeats and scientific
 validation are needed before interpreting an apparent optimum.
 
+## Local trial dashboard
+
+Version 0.2.0 includes the same dashboard originally served by the local RXMD
+workflow at `http://127.0.0.1:8766/`. Its HTML, styles, charts, and interactions
+are preserved. The server now ships inside the installed package.
+
+After initializing an experiment, start it from the repository root:
+
+```bat
+.venv\Scripts\python.exe -m sto_ax_bo dashboard --open
+```
+
+Or double-click `Open-Ax-Dashboard.cmd`. Both use `runs/sto-ax` in the checkout.
+Keep the terminal open while viewing the dashboard; press Ctrl+C to stop it.
+On Linux/macOS, use `sto-ax-bo dashboard --open` in the installed environment.
+
+To view an existing experiment without copying or reinitializing it:
+
+```bat
+.venv\Scripts\python.exe -m sto_ax_bo --workspace "C:\path\to\existing\runs\sto-ax" dashboard --open
+```
+
+The Windows launcher also accepts that workspace as its first argument:
+`Open-Ax-Dashboard.cmd "C:\path\to\existing\runs\sto-ax"`.
+For another workspace running simultaneously, add `--port 8767` to the Python
+command. The standalone entry point is also available:
+
+```bash
+sto-ax-dashboard --workspace /path/to/runs/sto-ax --port 8766 --open
+```
+
+The viewer provides:
+
+- Total, completed, awaiting-results, and failed/abandoned trial counts.
+- A searchable, status-filtered table of inputs, Q/PV, Ax state, and proposal method.
+- Selectable temperature/energy and Q/PV scatter plots.
+- Complete process inputs and trial records, including failure reasons.
+- CSV export of all trials, manual refresh, and automatic refresh every five
+  seconds while the browser tab is visible.
+
+It reads `client.json` and `experiment.json` using Python's standard library;
+viewing a workspace does not import Torch or deserialize Ax objects. It binds
+only to `127.0.0.1`. An existing server for the same workspace is reused; a
+different application/workspace on that port produces an error.
+
+This is a **read-only local viewer**. Trial inputs are reconstructed from the
+saved baseline configuration plus the Ax trial parameters, not fetched from
+CARC. Ax `RUNNING` appears as **Awaiting results**; CARC job status is explicitly
+**Not synced**. Download results and run `complete` in the CLI to update the
+dashboard. It does not submit jobs, register results, or propose new trials
+from the browser. Objective points show observations, not a fitted surrogate
+or a computed Pareto frontier. Private experiment state is not bundled with
+the dashboard source.
+
 ## Existing experiments and legacy bundles
 
 The original `ax_bo.py` experiment layout is supported. `status` can inspect
@@ -269,6 +326,8 @@ exercise the real Ax implementation, persistence, repeated proposals,
 provenance rejection, failed/undefined results, and the transition from Sobol
 to Bayesian generation after five completed observations. They do not execute
 a production MD job or assert physical accuracy.
+Dashboard tests cover saved-score decoding, zero versus missing scores,
+live refresh, read-only HTTP access, and the packaged HTML asset.
 
 - [Ax multi-objective optimization](https://ax.dev/docs/recipes/multi-objective-optimization/)
 - [Ax generation-strategy configuration](https://ax.dev/docs/recipes/influence-gs-choice/)
