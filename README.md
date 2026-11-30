@@ -1,5 +1,7 @@
 # sto-ax-bo
 
+<img src="PLD.png">
+
 Use **Ax Bayesian optimization** to propose the next SrTiO3 MD conditions,
 evaluate them with RXMD and RHEED, and register the resulting **Q and PV scores**.
 The optimizer runs on a local CPU. Each evaluation runs separately on CARC:
